@@ -1,20 +1,14 @@
 elapsed(i::Int, N::Int) = (i % N) == 0
 elapsed(i::UnitRange, N::Int) = any([i...] .% N .== 0)
 
-function TensorBoardLogger.log_value(logger::WBLogger, name::AbstractString, value::Real; step=0)
-    info_dict = Dict(string(name) => value)
-    wandb.log(info_dict, step=step)
-end
-
 @with_kw mutable struct LoggerParams
     dir::String = "log/"
     period::Int64 = 500
-    use_wandb::Bool = false
     config::Union{Dict, Nothing} = nothing
     project::Union{AbstractString, Nothing} = nothing
     entity::Union{AbstractString, Nothing} = nothing
 	notes::Union{AbstractString, Nothing} = nothing
-    logger::Union{TBLogger, WBLogger} = use_wandb ? WBLogger(config=config, project=project, entity=entity, notes=notes) : TBLogger(dir, tb_increment)
+    logger::Union{TBLogger} = TBLogger(dir, tb_increment)
     fns = Any[log_undiscounted_return(10), log_episode_averages([:r], period)]
     writeout::Dict{Int, Any} = Dict() # Other things to write to disk. Period => Function
     verbose::Bool = true
@@ -128,12 +122,6 @@ function save_gif(;base_name="demo", log_at_zero=false, log_wandb=true, append_r
         filename = string(dir,"/", pref, base_name, "_$i.gif")
         @info "writing gif to $filename"
         Crux.gif(s.mdp, s.agent.π, filename; kwargs...)
-        
-        if log_wandb && logger isa WBLogger
-            vid = wandb.Video(filename, format="gif")
-            wandb.log(Dict("gif"=>vid))
-            rm(filename)
-        end
     end
 end
 

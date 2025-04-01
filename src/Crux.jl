@@ -23,7 +23,6 @@ module Crux
     using Statistics
     using StatsBase
     using Base.Iterators: partition
-    using WeightsAndBiasLogger
     using Dates
 
   
