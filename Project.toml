@@ -45,7 +45,6 @@ Statistics = "1"
 StatsBase = "0.33, 0.34"
 TensorBoardLogger = "0.1"
 ValueHistories = "0.5"
-Zygote = "0.6"
 cuDNN = "1"
 julia = "1.11"
 
