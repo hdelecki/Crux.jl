@@ -31,6 +31,7 @@ WeightsAndBiasLogger = "71805093-c1fc-4af5-8d0a-8dde53c6ac46"
 WBLoggerExt = "WeightsAndBiasLogger"
 
 [compat]
+Flux = "0.14"
 
 [extras]
 BSON = "fbb218c0-5317-5bc6-957e-2ee96dd4b1f0"
