@@ -4,7 +4,7 @@ using POMDPs
 import POMDPTools: FunctionPolicy
 using Random
 using Flux
-using POMDPModels
+#using POMDPModels
 using POMDPGym
 using Distributions
 using LinearAlgebra
